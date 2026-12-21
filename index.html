@@ -253,6 +253,7 @@ em.ac.bold{font-weight:700}
 .cmedia.mas{display:block;columns:3;column-gap:var(--gap)}.cmedia.mas figure{break-inside:avoid;margin:0 0 var(--gap)}
 .cmedia.four{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
 .cmedia.six{grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
+.cmedia.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:start}.cmedia.vids figure.vid{width:100%;margin:0}.cmedia.vids figure.vid video{width:100%;max-height:none}.cmedia.vids figcaption{position:static;margin-top:10px;background:none;padding:0;font-size:12px;opacity:.8}
 .cmedia.rows{display:grid;gap:calc(var(--gap)*2.2)}.cmedia.rows .prow{margin:0;width:100%}.cmedia.rows .rowlab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:calc(var(--gap)*1.5) 0 calc(var(--gap)*-1.2)}.cmedia.rows .rowlab:first-child{margin-top:0}.cmedia.rows .prow.car{gap:0}.cmedia.rows .prow.car figure{border-radius:0}.cmedia.rows .prow.car figure:first-child{border-radius:var(--r) 0 0 var(--r)}.cmedia.rows .prow.car figure:last-child{border-radius:0 var(--r) var(--r) 0}.cmedia.rows .prow.sep{gap:calc(var(--gap)*2.5)}
 .cmedia .prow{grid-column:1/-1;display:flex;gap:var(--gap);align-items:flex-start}.cmedia .prow figure{min-width:0}
 .next{margin-top:var(--gap);display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;padding:clamp(22px,3vw,40px);text-decoration:none;cursor:pointer}
@@ -321,6 +322,7 @@ em.ac.bold{font-weight:700}
   .cmedia.mas{columns:2}
   .cmedia.six figure{grid-column:1/-1!important}
   .cmedia .prow{flex-direction:column}
+  .cmedia.vids{grid-template-columns:1fr 1fr}
   .cmedia.rows .prow{display:grid;grid-template-columns:1fr 1fr;flex-direction:initial}
   .cmedia.rows .prow.car figure{border-radius:0!important}
   .wtop .l,.wtop .r{grid-column:1/-1}
@@ -439,14 +441,7 @@ const PROJECTS=[
     imgs:["img/po-orum-mockup.jpg","img/po-orum.jpg","img/po-sour-mockup.jpg","img/po-sour-0.jpg","img/po-sour-1.jpg","img/po-sour-2.jpg","img/po-invencao-mockup.jpg","img/po-invencao.jpg"],
     span:[3,3,6,2,2,2,3,3],
     captions:["Orum · Cartaz de teatro","Orum","Sour Jar · Três propostas","Sour Jar · Proposta 1","Sour Jar · Proposta 2","Sour Jar · Proposta 3","A Invenção do Orum · Pôster de cinema","A Invenção do Orum"]},
-  {id:"vid-ecosun-manifesto",folder:"videos",name:"Bratech Power Control",tag:"Vídeo · Bratech Smart Systems",desc:"Reels da Bratech sobre restrição por inversão de fluxo na energia solar: as três saídas (não injetar, limitar a injeção e limitar por horário) e o controlador de exportação Bratech Power Control, que faz as três.",
-    video:"vid/bratech-power-control.mp4",len:"0:38",cover:0,imgs:["img/vid-bratech-power-control.jpg"]},
-  {id:"vid-casa-verdura",folder:"videos",name:"Casa da Verdura",tag:"Reels · Ecosun Engenharia",desc:"Reels da Ecosun Engenharia sobre o projeto de energia solar do supermercado Casa da Verdura, com legendas animadas e imagens aéreas.",
-    video:"vid/ecosun-casa-da-verdura.mp4",len:"0:51",cover:0,imgs:["img/vid-casa-da-verdura.jpg"]},
-  {id:"vid-ecosun-energia",folder:"videos",name:"Energia que transforma",tag:"Vídeo de marca · Ecosun Engenharia",desc:"Vídeo de marca da Ecosun Engenharia: “Energia para transformar o presente. Tecnologia para construir o futuro.”",
-    video:"vid/ecosun-energia.mp4",len:"0:12",cover:0,imgs:["img/vid-energia.jpg"]},
-  {id:"vid-fio-b",folder:"videos",name:"Energia solar e o Fio B",tag:"Reels · Energia solar",desc:"Reels educativo sobre energia solar e a cobrança do Fio B, com legendas animadas e imagens de apoio.",
-    video:"vid/reels-fio-b.mp4",len:"1:04",cover:0,imgs:["img/vid-fio-b.jpg"]},
+  {id:"videos",folder:"videos",name:"Vídeos",tag:"Vídeos · Reels e motion",desc:"Vídeos e reels para redes sociais: Bratech Power Control (Bratech Smart Systems), Casa da Verdura e Energia que transforma (Ecosun Engenharia) e o reels educativo sobre energia solar e o Fio B.",cover:0,thumb:"img/vid-bratech-power-control.jpg",videos:[{src:"vid/bratech-power-control.mp4",poster:"img/vid-bratech-power-control.jpg",label:"Bratech Power Control · Bratech Smart Systems"},{src:"vid/ecosun-casa-da-verdura.mp4",poster:"img/vid-casa-da-verdura.jpg",label:"Casa da Verdura · Ecosun Engenharia"},{src:"vid/ecosun-energia.mp4",poster:"img/vid-energia.jpg",label:"Energia que transforma · Ecosun Engenharia"},{src:"vid/reels-fio-b.mp4",poster:"img/vid-fio-b.jpg",label:"Energia solar e o Fio B · Energia solar"}],imgs:["img/vid-bratech-power-control.jpg","img/vid-casa-da-verdura.jpg","img/vid-energia.jpg","img/vid-fio-b.jpg"]},
 ];
 
 
@@ -535,7 +530,8 @@ chips();grid();
 /* página do case (endereço #p-id) */
 function openCase(id){const p=PROJECTS.find(x=>x.id===id);if(!p)return closeCase();
   const i=PROJECTS.indexOf(p),nx=PROJECTS[(i+1)%PROJECTS.length];
-  const media=p.video?`<figure class="vid"><video src="${p.video}" poster="${p.imgs[0]}" controls playsinline preload="metadata"></video></figure>`
+  const media=p.videos?`<div class="cmedia vids">${p.videos.map(v=>`<figure class="vid"><video src="${v.src}" poster="${v.poster}" controls playsinline preload="metadata"></video><figcaption>${v.label}</figcaption></figure>`).join("")}</div>`
+    :p.video?`<figure class="vid"><video src="${p.video}" poster="${p.imgs[0]}" controls playsinline preload="metadata"></video></figure>`
     :p.mas?`<div class="cmedia mas">${p.imgs.map((s,k)=>`<figure class="pxbox"><img src="${s}" alt="${p.captions?p.captions[k]:p.name}" loading="lazy">${p.captions?`<figcaption>${p.captions[k]}</figcaption>`:""}</figure>`).join("")}</div>`
     :p.cols===4?`<div class="cmedia four">${p.imgs.map(s=>`<figure class="pxbox"><img src="${s}" alt="${p.name}" loading="lazy"></figure>`).join("")}</div>`
     :p.rows?`<div class="cmedia rows">${p.rows.map(r=>{const a=d=>{const x=DIM[p.imgs[d]]||[4,5];return x[0]/x[1]};const ri=p.rows.indexOf(r);const sep=p.sep&&p.sep.includes(ri);const car=p.car&&p.car.includes(ri);return `${p.labels&&p.labels[ri]?`<div class="rowlab mono">${p.labels[ri]}</div>`:""}<div class="prow${car?" car":""}${sep?" sep":""}" style="max-width:calc(${r.length} * ${p.rowW||260}px + ${car?0:r.length-1} * var(--gap) * ${sep?2.5:1})">${r.map(k=>`<figure class="pxbox" style="flex:${a(k).toFixed(4)}"><img src="${p.imgs[k]}" alt="${p.name}" loading="lazy"></figure>`).join("")}</div>`}).join("")}</div>`
